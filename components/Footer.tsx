@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MEMBERSHIP } from "@/lib/membership";
 import { FaDiscord, FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import gpklogo from "@/public/gpk_logo_new.webp";
 
@@ -24,11 +25,11 @@ const linkGroups = [
 ];
 
 const socialLinks = [
-  { label: "Discord", href: "https://discord.gg/h9VRpcQDV", icon: FaDiscord },
+  { label: "Discord", href: MEMBERSHIP.discordInvite, icon: FaDiscord },
   { label: "Instagram", href: "https://www.instagram.com/gpknights_", icon: FaInstagram },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/graphics-programming-knights/", icon: FaLinkedin },
   { label: "YouTube", href: "https://www.youtube.com/@GraphicProgrammingKnights", icon: FaYoutube },
-  { label: "GitHub", href: "https://github.com/GraphicsProgrammingKnights/gpkweb", icon: FaGithub },
+  { label: "GitHub", href: "https://github.com/GraphicsProgrammingKnights/gpk", icon: FaGithub },
 ];
 
 const focusStyles = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light";

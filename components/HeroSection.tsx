@@ -1,3 +1,4 @@
+import { MEMBERSHIP } from "@/lib/membership";
 import { FaInstagram, FaLinkedin, FaDiscord } from "react-icons/fa";
 import AsciiHero from "./AsciiHero";
 
@@ -16,7 +17,7 @@ export default function HeroSection() {
         {/* Button and Icons Row */}
         <div className="flex flex-wrap items-center gap-5 mt-2">
           <a
-            href="https://discord.gg/XwDHkT3fRa"
+            href={MEMBERSHIP.discordInvite}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3 text-lg font-medium text-text-primary transition-colors hover:bg-accent-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
