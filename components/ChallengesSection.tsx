@@ -50,7 +50,7 @@ const CHALLENGE: ChallengeCardProps = {
 
 export default function Challenges() {
   return (
-    <section className="w-full flex flex-col gap-16">
+    <section className="w-full flex flex-col gap-16 wrap-anywhere">
       <ChallengeCard {...CHALLENGE} />
       <WinnersSection winners={WINNERS} />
     </section>

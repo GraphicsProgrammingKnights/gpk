@@ -38,14 +38,14 @@ export default function WinnersSection({ winners }: { winners: Winner[] }) {
         {monthNames[mostRecentDate.getMonth()]}&apos;s Winners
       </h3>
 
-      <div className="grid grid-cols-3 gap-5 pb-14">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pb-14">
         {recentWinners.map((winner) =>
           <WinnerCard key={winner.projectTitle} {...winner} />
         )}
       </div>
 
       <div className="bg-card-background border border-card-border rounded-2xl hover:border-accent transition-all">
-        <h4 className="flex items-center gap-2 font-bold w-full border-b border-card-border px-8 py-5">
+        <h4 className="flex items-center gap-2 font-bold w-full border-b border-card-border px-5 sm:px-8 py-5">
           <FaHistory className="w-4 h-4" />
           Previous Winners:
         </h4>
@@ -98,11 +98,11 @@ function PrevWinnerEntry({ name, challengeTitle, deadline }: Winner) {
   return (
     <div
       style={{ order: -(deadline.getFullYear() * 100 + deadline.getMonth()) }}
-      className="flex px-8 py-4 border-t border-card-border"
+      className="grid gap-1 px-5 py-4 sm:grid-cols-3 sm:gap-4 sm:px-8 border-t border-card-border"
     >
-      <p className="text-text-secondary w-4/11">{monthNames[deadline.getMonth()]} {deadline.getFullYear()}</p>
+      <p className="text-text-secondary">{monthNames[deadline.getMonth()]} {deadline.getFullYear()}</p>
       <p>{name}</p>
-      <p className="text-end text-accent-light grow">{challengeTitle}</p>
+      <p className="sm:text-end text-accent-light">{challengeTitle}</p>
     </div>
   );
 }
