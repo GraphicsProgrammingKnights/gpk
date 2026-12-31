@@ -1,58 +1,51 @@
-import WinnersSection, { Winner } from "./WinnersSection"
-import ChallengeCard, { ChallengeCardProps } from "./ChallengeCard";
+import { FaDiscord } from "react-icons/fa";
+import { MEMBERSHIP } from "@/lib/membership";
+import ChallengeCard, { type ChallengeCardProps } from "./ChallengeCard";
 
-// Each project title here must have a unique key
-const WINNERS: Winner[] = [
-  {
-    name: "test",
-    challengeTitle: "test",
-    projectTitle: "test1",
-    deadline: new Date(2026, 8, 20),
-    placement: 1,
-  },
-  {
-    name: "test",
-    challengeTitle: "test",
-    projectTitle: "test2",
-    deadline: new Date(2026, 8, 20),
-    placement: 2,
-  },
-  {
-    name: "test",
-    challengeTitle: "test",
-    projectTitle: "test3",
-    deadline: new Date(2026, 8, 20),
-    placement: 2,
-  },
-  {
-    name: "test",
-    challengeTitle: "test",
-    projectTitle: "test4",
-    deadline: new Date(2025, 7, 20),
-    placement: 2,
-  },
-  {
-    name: "test",
-    challengeTitle: "test",
-    projectTitle: "test5",
-    deadline: new Date(2025, 6, 20),
-    placement: 2,
-  },
-];
-
-const CHALLENGE: ChallengeCardProps = {
-  name: "Creative Loading Screen",
-  desc: "An animated progress bar, spinning 3D model, particle effects, ASCII loading sequence, or mini-game with a fall theme.",
-  tags: ["fall", "gamedev", "loadingscreen"],
-  deadline: new Date(2026, 8, 30),
-  link: "somelink",
-}
-
-export default function Challenges() {
+// Pass a challenge when the next prompt is announced. Omit it between rounds.
+export default function ChallengesSection({ challenge }: { challenge?: ChallengeCardProps }) {
   return (
-    <section className="w-full flex flex-col gap-16">
-      <ChallengeCard {...CHALLENGE} />
-      <WinnersSection winners={WINNERS} />
-    </section>
-  )
+    <div className="flex w-full flex-col items-center gap-7 wrap-anywhere">
+      {challenge ? (
+        <ChallengeCard {...challenge} />
+      ) : (
+        <div className="flex flex-col items-center text-center">
+          <svg
+            aria-hidden="true"
+            viewBox="-64 -64 128 128"
+            className="mb-6 size-32 text-accent-light sm:size-40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.8"
+          >
+            {Array.from({ length: 24 }, (_, index) => (
+              <ellipse
+                key={index}
+                cx="16"
+                rx="44"
+                ry="21"
+                transform={`rotate(${index * 15})`}
+              />
+            ))}
+          </svg>
+          <h3 className="text-balance text-2xl font-bold sm:text-3xl">
+            The next challenge is coming soon.
+          </h3>
+          <p className="mt-3 max-w-md text-pretty leading-relaxed text-text-secondary">
+            Join our Discord to hear about upcoming graphics programming challenges
+            and share your work with the community.
+          </p>
+        </div>
+      )}
+      <a
+        href={MEMBERSHIP.discordInvite}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium transition-colors hover:bg-accent-light hover:text-page-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
+      >
+        <FaDiscord aria-hidden="true" className="size-5" />
+        Join Discord
+      </a>
+    </div>
+  );
 }
