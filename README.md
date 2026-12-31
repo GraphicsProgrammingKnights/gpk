@@ -6,18 +6,21 @@
 
 ### GPK Dev Team
 
-Led by: **Sebastian Noel** ([@sebastian-noel](https://github.com/sebastian-noel)) | GPK Dev Lead
+**Dev Lead** · Sebastian Noel ([@sebastian-noel](https://github.com/sebastian-noel))
 
-Administrated by: **Alejandro Jaimes** ([@alecocosette](https://github.com/alecocosette)) | GPK President +  **Stevin George** ([@StevScripts](https://github.com/StevScripts)) | GPK Outreach Lead
+**Dev Team administrators**
 
-**Dev Team:**
+- Alejandro Jaimes ([@alecocosette](https://github.com/alecocosette))
+- Stevin George ([@StevScripts](https://github.com/StevScripts)) | GPK Outreach Lead
+
+**Dev Team members**
+
 - Jeremy Whatts Rodriguez ([@cunkin375](https://github.com/cunkin375))
 - Zeeshan Memon ([@satasatalight](https://github.com/satasatalight))
 - Kevin Li ([@kevinli7673](https://github.com/kevinli7673)) | GPK Treasurer
 - Jason Nguyen ([@jasonnugget](https://github.com/jasonnugget))
 - Nicole Bustos ([@nickycodezz](https://github.com/nickycodezz))
 - Alvaro Canseco-Martinez ([@a1vcm](https://github.com/a1vcm))
-- Abigail Loken ([@Abbby1007](https://github.com/Abbby1007))
 - Ethan Fu ([@yaboi332](https://github.com/yaboi332))
 
 ### Tech Stack
