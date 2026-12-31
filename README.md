@@ -2,7 +2,7 @@
   <img src="public/gpk_logo_new.webp" alt="GPK Banner" height=400 width = 400>
 </div>
 
-# Graphics Programming Knights
+# Graphics Programming Knights Monorepository
 
 This repository contains the Next.js website for Graphics Programming Knights at UCF and a separate Discord bot in [bot/](bot/). The instructions below cover the website.
 
@@ -42,11 +42,15 @@ Open <http://localhost:3000>. No Stripe keys or environment file are needed for 
 
 ## GPK Dev Team
 
-Led by: **Sebastian Noel** ([@sebastian-noel](https://github.com/sebastian-noel)) | GPK Dev Lead
+**Dev Lead** · Sebastian Noel ([@sebastian-noel](https://github.com/sebastian-noel))
 
-Administrated by: **Alejandro Jaimes** ([@alecocosette](https://github.com/alecocosette)) | GPK President +  **Stevin George** ([@StevScripts](https://github.com/StevScripts)) | GPK Outreach Lead
+**Dev Team administrators**
 
-**Dev Team:**
+- Alejandro Jaimes ([@alecocosette](https://github.com/alecocosette))
+- Stevin George ([@StevScripts](https://github.com/StevScripts)) | GPK Outreach Lead
+
+**Dev Team members**
+
 - Jeremy Whatts Rodriguez ([@cunkin375](https://github.com/cunkin375))
 - Zeeshan Memon ([@satasatalight](https://github.com/satasatalight))
 - Kevin Li ([@kevinli7673](https://github.com/kevinli7673)) | GPK Treasurer
