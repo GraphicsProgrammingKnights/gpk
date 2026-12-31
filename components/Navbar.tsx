@@ -40,7 +40,7 @@ export default function Navbar() {
   /* contains navbar w gpk tiny logo on left and blurs anything near navbar*/
   return (
     <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/10 backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-y-3 px-6 py-4 md:flex-nowrap md:gap-x-6">
+      <div className="flex flex-wrap items-center justify-between gap-y-1 px-5 py-2 md:flex-nowrap md:gap-x-4 md:px-6 md:py-3">
         <div>
           <a href="#home" className="font-bold text-text-primary">
             GPK
@@ -58,13 +58,13 @@ export default function Navbar() {
         </form>
 
         {/* active section gets filled white box!!! On phones the links drop to their own row. */}
-        <div className="flex w-full items-center justify-between md:ml-auto md:w-auto md:justify-end md:gap-4 lg:gap-8">
+        <div className="flex w-full items-center justify-between md:ml-auto md:w-auto md:justify-end md:gap-2 lg:gap-4">
           {navLinks.map((section) => (
             <a
               key={section}
               href={`#${section}`}
               aria-current={activeSection === section ? "location" : undefined}
-              className={`capitalize rounded-md border px-1.5 py-1 text-xs sm:text-sm md:px-3 md:text-base ${
+              className={`inline-flex min-h-9 items-center capitalize rounded-md border px-1.5 text-xs sm:text-sm md:px-3 ${
                 activeSection === section
                   ? "border-text-primary bg-white text-black"
                   : "border-transparent text-text-primary"
