@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MEMBERSHIP } from "@/lib/membership";
 
 const sections = ["home", "about", "challenges", "membership", "team"];
 
-/* membership gets no text link (the Pay dues button covers it) but is still observed,
-   so no other link stays highlighted while that section is in view */
+// Membership has its own action in the navbar.
 const navLinks = sections.filter((section) => section !== "membership");
+
+const membershipAction =
+  "shrink-0 cursor-pointer md:order-last rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-text-primary transition-colors hover:bg-accent-light hover:text-page-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
@@ -47,15 +50,17 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* same checkout form as the membership card; Stripe collects every field */}
-        <form method="POST" action="/api/checkout" className="shrink-0 md:order-last">
-          <button
-            type="submit"
-            className="cursor-pointer rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-text-primary transition-colors hover:bg-accent-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
-          >
-            Pay dues
-          </button>
-        </form>
+        {MEMBERSHIP.duesEnabled ? (
+          <form method="POST" action="/api/checkout" className="shrink-0 md:order-last">
+            <button type="submit" className={membershipAction}>
+              Pay dues
+            </button>
+          </form>
+        ) : (
+          <a href="#dues-notice" className={membershipAction}>
+            Membership
+          </a>
+        )}
 
         {/* active section gets filled white box!!! On phones the links drop to their own row. */}
         <div className="flex w-full items-center justify-between md:ml-auto md:w-auto md:justify-end md:gap-4 lg:gap-8">

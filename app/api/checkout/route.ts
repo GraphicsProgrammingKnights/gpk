@@ -23,6 +23,8 @@ function siteOrigin(request: Request): string {
 
 /** Creates a Stripe hosted Checkout Session and redirects the browser to it. The request body is ignored. */
 export async function POST(request: Request): Promise<Response> {
+  if (!MEMBERSHIP.duesEnabled) return errorPage(MEMBERSHIP.pauseReason, 503);
+
   const priceId = process.env.STRIPE_PRICE_ID;
   if (!process.env.STRIPE_SECRET_KEY || !priceId) return errorPage(NOT_CONFIGURED, 503);
 
