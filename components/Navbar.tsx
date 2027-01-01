@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import logo from "@/public/gpk_logo_new.webp";
 import { useEffect, useState } from "react";
 
 const sections = ["home", "about", "challenges", "membership", "team"];
@@ -41,11 +43,18 @@ export default function Navbar() {
   return (
     <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/10 backdrop-blur-sm">
       <div className="flex flex-wrap items-center justify-between gap-y-1 px-5 py-2 md:flex-nowrap md:gap-x-4 md:px-6 md:py-3">
-        <div>
-          <a href="#home" className="font-bold text-text-primary">
-            GPK
-          </a>
-        </div>
+        <a
+          href="#home"
+          aria-label="GPK home"
+          className="relative h-10 w-14 overflow-hidden rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
+        >
+          <Image
+            src={logo}
+            alt=""
+            unoptimized
+            className="absolute left-1/2 top-1/2 w-20 max-w-none -translate-x-1/2 -translate-y-[55%]"
+          />
+        </a>
 
         {/* same checkout form as the membership card; Stripe collects every field */}
         <form method="POST" action="/api/checkout" className="shrink-0 md:order-last">

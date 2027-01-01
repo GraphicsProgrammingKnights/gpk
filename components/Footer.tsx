@@ -76,7 +76,7 @@ export default function Footer() {
             </nav>
           ))}
         </div>
-        <div className="flex flex-col items-center justify-between gap-1 border-t border-card-border py-2 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-1 pb-4 sm:flex-row">
           <p className="text-center text-xs text-text-secondary sm:text-left">
             © 2026 Graphics Programming Knights
           </p>

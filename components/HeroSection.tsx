@@ -3,7 +3,7 @@ import AsciiHero from "./AsciiHero";
 
 export default function HeroSection() {
   return (
-    <section className="grid w-full min-w-0 flex-1 grid-cols-1 content-center items-center gap-8 py-10 text-text-primary sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-16">
+    <section className="grid w-full min-w-0 flex-1 grid-cols-1 content-center items-center gap-6 py-8 text-text-primary sm:py-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-2">
       {/* Left Column: Heading, Subheading, Button, and Icons */}
       <div className="flex min-w-0 flex-col gap-6">
         <h1 className="text-[clamp(2.4rem,5.4vw,5.4rem)] leading-[1.05] font-extrabold tracking-tight">
