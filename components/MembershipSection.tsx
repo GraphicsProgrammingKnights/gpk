@@ -1,4 +1,4 @@
-import { FaArrowRight, FaCheck, FaDiscord, FaTshirt } from "react-icons/fa";
+import { FaArrowRight, FaCheck, FaDiscord } from "react-icons/fa";
 import { MEMBERSHIP } from "@/lib/membership";
 
 function DuesNotice() {
@@ -7,7 +7,6 @@ function DuesNotice() {
       id="dues-notice"
       className="relative col-start-1 row-start-1 mx-3 my-6 flex max-w-sm scroll-mt-[max(3rem,50svh-13rem)] flex-col items-center self-center justify-self-center rounded-2xl border border-card-border bg-card-background/95 px-5 py-6 text-center shadow-2xl sm:px-8"
     >
-      <FaTshirt aria-hidden="true" className="mb-4 h-9 w-9 text-accent-light" />
       <h3 className="text-2xl font-bold sm:text-3xl">Dues are paused</h3>
       <p className="mt-3 max-w-sm leading-relaxed text-text-secondary">
         {MEMBERSHIP.pauseReason} We’ll post an update on Discord.
