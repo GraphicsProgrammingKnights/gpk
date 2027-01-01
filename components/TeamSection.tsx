@@ -118,104 +118,87 @@ const teamMembers: TeamMember[] = [
   },
 ];
 
-// this portion makes the team section, with a divider for officers and a divider for team members,
-// based on the isOfficer boolean condition also
+// The auto hint uses the rendered width for lazy images. The fallback follows
+// the column count, gaps and maximum portrait width in each group.
+const officerSizes =
+  "auto, (min-width: 64rem) min(18rem, calc((100vw - 15rem) / 3)), (min-width: 40rem) min(18rem, calc(50vw - 3.25rem)), min(18rem, calc(100vw - 3rem))";
+const developerSizes =
+  "auto, (min-width: 80rem) 12.4rem, (min-width: 64rem) calc((100vw - 16.5rem) / 4), (min-width: 48rem) min(16rem, calc((100vw - 8rem) / 3)), min(16rem, calc(100vw - 3rem))";
+
 export default function TeamSection() {
-  const officers = teamMembers.filter((member) => member.isOfficer); 
-  const members = teamMembers.filter((member) => !member.isOfficer);
-
   return (
-    // divider for officers
-    <div className="flex flex-col gap-12 w-full">
-      <div>
-        <SectionDivider label="Officers" />
-        <TeamGrid members={officers} />
-      </div>
-      
-      {/* divider for team members */}
-      <div>
-        <SectionDivider label="Team Members" />
-        <TeamGrid members={members} />
-      </div>
+    <div className="flex w-full flex-col gap-14">
+      <TeamGrid label="Officers" members={teamMembers.filter((member) => member.isOfficer)} />
+      <TeamGrid label="Dev Team" members={teamMembers.filter((member) => !member.isOfficer)} />
     </div>
   );
 }
 
-// label for officiers and team members divider
-function SectionDivider({ label }: { label: string }) {
+function TeamGrid({ label, members }: { label: string; members: TeamMember[] }) {
   return (
-    <div className="flex items-center gap-4">
-      <div className="flex-1 h-px bg-linear-to-r from-transparent to-accent-light/40" />
-      <span className="text-accent-light font-bold tracking-[0.2em] text-sm uppercase whitespace-nowrap">
+    <div>
+      <h3 className="flex items-center gap-4 text-sm font-bold uppercase tracking-[0.2em] text-accent-light">
+        <span className="h-px flex-1 bg-linear-to-r from-transparent to-accent-light/60" />
         {label}
-      </span>
-      <div className="flex-1 h-px bg-linear-to-l from-transparent to-accent-light/40" />
+        <span className="h-px flex-1 bg-linear-to-l from-transparent to-accent-light/60" />
+      </h3>
+      <ul className="mt-7 flex flex-col items-center justify-center gap-6 sm:flex-row sm:flex-wrap sm:items-stretch">
+        {members.map((member) => (
+          <li
+            key={member.name}
+            className={member.isOfficer
+              ? "w-full max-w-72 sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
+              : "w-full max-w-64 md:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)] xl:w-[calc((100%-6rem)/5)]"}
+          >
+            <TeamCard member={member} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-// grid for officers and team members, square cards for every member
-function TeamGrid({ members }: { members: TeamMember[] }) {
-  return (
-    <div className="flex flex-wrap justify-center gap-8 mt-8">
-      {members.map((member) => (
-        <div
-          key={member.name}
-          className="w-[calc(50%-1rem)] md:w-[calc(33.333%-1.334rem)] lg:w-[calc(25%-1.5rem)]"
-        >
-          <TeamCard member={member} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// general team card member with info, pfp, and linkedin link (if available)
 function TeamCard({ member }: { member: TeamMember }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 p-6 bg-card-background border border-card-border rounded-2xl hover:border-accent transition-all h-full">
-      {/* pfp */}
-      <div className="relative w-20 h-20 rounded-full overflow-hidden border border-card-border">
+    <div className="flex h-full flex-col rounded-2xl bg-card-background">
+      <div className="relative aspect-square w-full overflow-hidden rounded-t-2xl">
         {member.pfpSrc ? (
           <Image
             src={member.pfpSrc}
-            alt={member.name}
+            alt=""
             fill
-            sizes="80px"
+            sizes={member.isOfficer ? officerSizes : developerSizes}
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-accent to-accent-light text-white font-bold text-lg">
+          <div
+            aria-hidden="true"
+            className="flex h-full items-center justify-center bg-linear-to-br from-accent via-card-border to-card-background text-5xl font-bold tracking-tight text-text-primary"
+          >
             {getInitials(member.name)}
           </div>
         )}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-b from-transparent via-card-background/35 to-card-background" />
       </div>
-
-      {/* name / title / member since */}
-      <div className="text-center">
-        <p className="font-semibold text-text-primary">{member.name.trim()}</p>
-        <p className="text-sm text-accent-light">{member.title}</p>
-        <p className="text-xs text-text-secondary">
-          Since {member.memberSince}
+      <div className={`flex flex-1 flex-col px-4 pb-2 pt-1 ${member.isOfficer ? "sm:px-5 sm:pb-3" : ""}`}>
+        <p className={`text-balance wrap-anywhere font-semibold leading-tight text-white ${member.isOfficer ? "text-xl" : "text-base"}`}>
+          {member.name}
         </p>
+        <div className="mt-auto flex min-h-11 items-center justify-between gap-1">
+          <p className="wrap-anywhere text-sm text-text-primary">{member.title}</p>
+          {member.linkedinUrl && (
+            <a
+              href={member.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name}'s LinkedIn`}
+              className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-light"
+            >
+              <LinkedInIcon />
+            </a>
+          )}
+        </div>
       </div>
-
-      {/* linkedin, opens in a new tab*/}
-      {member.linkedinUrl ? (
-        <a
-          href={member.linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${member.name}'s LinkedIn`}
-          className="text-text-secondary hover:text-accent-light transition-colors"
-        >
-          <LinkedInIcon />
-        </a>
-      ) : (
-        <span aria-hidden="true" className="text-card-border cursor-default">
-          <LinkedInIcon />
-        </span>
-      )}
     </div>
   );
 }
