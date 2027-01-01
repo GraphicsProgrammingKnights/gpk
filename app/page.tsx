@@ -1,9 +1,14 @@
+import { siteUrl } from "@/lib/site";
 import AboutSection from "@/components/AboutSection";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import MembershipSection from "@/components/MembershipSection";
 import TeamSection from "@/components/TeamSection";
 import ChallengesSection from "@/components/ChallengesSection"
+
+export const metadata = {
+  alternates: siteUrl ? { canonical: siteUrl } : undefined,
+};
 
 export default function Home() {
   return (
