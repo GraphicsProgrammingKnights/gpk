@@ -39,10 +39,10 @@ export default function Navbar() {
  
   /* contains navbar w gpk tiny logo on left and blurs anything near navbar*/
   return (
-    <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/10 backdrop-blur-sm">
+    <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/90 backdrop-blur-sm">
       <div className="flex flex-wrap items-center justify-between gap-y-3 px-6 py-4 md:flex-nowrap md:gap-x-6">
         <div>
-          <a href="#home" className="font-bold text-text-primary">
+          <a href="#home" className="font-bold text-text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light">
             GPK
           </a>
         </div>
