@@ -10,24 +10,26 @@ export default function ChallengesSection({ challenge }: { challenge?: Challenge
         <ChallengeCard {...challenge} />
       ) : (
         <div className="flex flex-col items-center text-center">
-          <svg
-            aria-hidden="true"
-            viewBox="-64 -64 128 128"
-            className="mb-6 size-32 text-accent-light sm:size-40"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="0.8"
-          >
-            {Array.from({ length: 24 }, (_, index) => (
-              <ellipse
-                key={index}
-                cx="16"
-                rx="44"
-                ry="21"
-                transform={`rotate(${index * 15})`}
-              />
-            ))}
-          </svg>
+          <div className="mb-6 size-32 motion-safe:animate-[spin_36s_linear_infinite] sm:size-40">
+            <svg
+              aria-hidden="true"
+              viewBox="-64 -64 128 128"
+              className="size-full text-accent-light"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="0.8"
+            >
+              {Array.from({ length: 24 }, (_, index) => (
+                <ellipse
+                  key={index}
+                  cx="16"
+                  rx="44"
+                  ry="21"
+                  transform={`rotate(${index * 15})`}
+                />
+              ))}
+            </svg>
+          </div>
           <h3 className="text-balance text-2xl font-bold sm:text-3xl">
             The next challenge is coming soon.
           </h3>
