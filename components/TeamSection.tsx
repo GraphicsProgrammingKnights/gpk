@@ -4,7 +4,6 @@ import Image from "next/image";
 type TeamMember = {
   name: string;
   title: string;
-  memberSince: string;
   pfpSrc: string;
   linkedinUrl: string;
   isOfficer: boolean; // true if officer, false if regular member for dividing the team into two sections
@@ -13,17 +12,8 @@ type TeamMember = {
 // all of the gpk members with their info :D
 const teamMembers: TeamMember[] = [
   {
-    name: "Alejandro Jaimes",
-    title: "President",
-    memberSince: "Summer 2025",
-    pfpSrc: "/teampics/alejandro.webp",
-    linkedinUrl: "https://www.linkedin.com/in/alejandro-jaimes-coco/",
-    isOfficer: true,
-  },
-  {
     name: "Nathan Josue",
-    title: "Vice President",
-    memberSince: "Summer 2026",
+    title: "President",
     pfpSrc: "/teampics/nathan.webp",
     linkedinUrl: "https://www.linkedin.com/in/nathan-josue/",
     isOfficer: true,
@@ -31,7 +21,6 @@ const teamMembers: TeamMember[] = [
   {
     name: "Andres Ortiz",
     title: "Secretary",
-    memberSince: "Summer 2026",
     pfpSrc: "/teampics/andres.webp", 
     linkedinUrl: "https://www.linkedin.com/in/andresortizmachado/",
     isOfficer: true,
@@ -39,7 +28,6 @@ const teamMembers: TeamMember[] = [
   {
     name: "Kevin Li",
     title: "Treasurer",
-    memberSince: "Summer 2026",
     pfpSrc: "/teampics/kevin.webp",
     linkedinUrl: "https://www.linkedin.com/in/kevin-li7673/",
     isOfficer: true,
@@ -47,15 +35,13 @@ const teamMembers: TeamMember[] = [
   {
     name: "Sebastian Noel",
     title: "Dev Lead",
-    memberSince: "Summer 2025",
     pfpSrc: "/teampics/sebastian.webp",
-    linkedinUrl: "https://www.linkedin.com/in/sebastian-noel-ucf/",
+    linkedinUrl: "https://www.linkedin.com/in/snoel-dev/",
     isOfficer: true,
   },
   {
     name: "Stevin George",
     title: "Outreach Lead",
-    memberSince: "Summer 2026",
     pfpSrc: "/teampics/stevin.webp",
     linkedinUrl: "https://www.linkedin.com/in/georgestevin/",
     isOfficer: true,
@@ -63,55 +49,55 @@ const teamMembers: TeamMember[] = [
   {
     name: "Alex Da Vera Cruz",
     title: "Workshops Director",
-    memberSince: "Summer 2025",
     pfpSrc: "/teampics/alex.webp",
     linkedinUrl: "https://www.linkedin.com/in/alex-da-vera-cruz-a68473264/",
     isOfficer: true,
   },
   {
-    name: "Abigail Loken",
-    title: "Dev Team Member",
-    memberSince: "Summer 2026",
-    pfpSrc: "", // replace this with your pic pls, teampics/ (enter path to your photo)
-    linkedinUrl: "https://www.linkedin.com/in/abigail-loken-693ba9387/",
+    name: "Alejandro Jaimes",
+    title: "Dev Team",
+    pfpSrc: "/teampics/alejandro.webp",
+    linkedinUrl: "https://www.linkedin.com/in/alejandro-jaimes-coco/",
     isOfficer: false,
   },
   {
     name: "Alvaro Canseco-Martinez",
-    title: "Dev Team Member",
-    memberSince: "Summer 2026",
+    title: "Dev Team",
     pfpSrc: "/teampics/alvaro.webp",
     linkedinUrl: "https://www.linkedin.com/in/alvaro-canseco-martinez/",
     isOfficer: false,
   },
   {
     name: "Ethan Fu",
-    title: "Dev Team Member",
-    memberSince: "Summer 2026",
+    title: "Dev Team",
     pfpSrc: "", // replace this with your pic pls, teampics/ (enter path to your photo)
     linkedinUrl: "https://www.linkedin.com/in/ethan-fu-/",
     isOfficer: false,
   },
   {
+    name: "Jason Nguyen",
+    title: "Dev Team",
+    pfpSrc: "",
+    linkedinUrl: "https://www.linkedin.com/in/j-nguyen05/",
+    isOfficer: false,
+  },
+  {
     name: "Jeremy Whatts Rodriguez",
-    title: "Dev Team Member",
-    memberSince: "Summer 2026",
+    title: "Dev Team",
     pfpSrc: "", // replace this with your pic pls, teampics/ (enter path to your photo)
     linkedinUrl: "https://www.linkedin.com/in/jeremy-whatts/",
     isOfficer: false,
   },
   {
     name: "Nicole Bustos",
-    title: "Dev Team Member",
-    memberSince: "Summer 2026",
+    title: "Dev Team",
     pfpSrc: "/teampics/nicole.webp",
     linkedinUrl: "https://www.linkedin.com/in/nicolebustos/",
     isOfficer: false,
   },
   {
     name: "Zeeshan Memon",
-    title: "Dev Team Member",
-    memberSince: "Summer 2026",
+    title: "Dev Team",
     pfpSrc: "", // replace this with your pic pls, teampics/ (enter path to your photo)
     linkedinUrl: "https://www.linkedin.com/in/memon-zeeshan/",
     isOfficer: false,
