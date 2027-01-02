@@ -24,6 +24,15 @@ html {
   }
 }
 
+/* A large browser font can leave less than 20rem for the entire page.
+   Let the multi-row navigation scroll away and wrap long words as needed. */
+@media (width < 20rem) {
+  html {
+    scroll-padding-top: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

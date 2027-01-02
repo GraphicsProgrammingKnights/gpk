@@ -38,8 +38,8 @@ export default function Footer() {
   return (
     <div className="w-full border-t border-card-border">
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 md:py-5 md:grid-cols-[2fr_1fr_1fr] md:gap-x-12">
-          <div className="col-span-2 flex items-center gap-4 md:col-span-1">
+        <div className="grid min-[20rem]:grid-cols-2 gap-x-6 gap-y-5 py-6 md:py-5 md:grid-cols-[2fr_1fr_1fr] md:gap-x-12">
+          <div className="min-[20rem]:col-span-2 flex max-[20rem]:flex-col items-center gap-4 md:col-span-1">
             <Image
               src={gpklogo}
               alt="GPK logo"
@@ -81,7 +81,7 @@ export default function Footer() {
           <p className="text-center text-xs text-text-secondary sm:text-left">
             © 2026 Graphics Programming Knights
           </p>
-          <ul aria-label="Social links" className="flex gap-1 text-text-secondary">
+          <ul aria-label="Social links" className="flex flex-wrap justify-center gap-1 text-text-secondary">
             {socialLinks.map(({ label, href, icon: Icon }) => (
               <li key={label}>
                 <a

@@ -10,7 +10,7 @@ export default function ChallengesSection({ challenge }: { challenge?: Challenge
         <ChallengeCard {...challenge} />
       ) : (
         <div className="flex flex-col items-center text-center">
-          <div className="mb-6 size-32 motion-safe:animate-[spin_36s_linear_infinite] sm:size-40">
+          <div className="mb-6 size-32 max-w-full motion-safe:animate-[spin_36s_linear_infinite] sm:size-40">
             <svg
               aria-hidden="true"
               viewBox="-64 -64 128 128"
