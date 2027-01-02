@@ -19,7 +19,7 @@ export const MEMBERSHIP = {
   perks: [
     "Official GPK T-shirt (pick your size at checkout)",
     "Member-only events and socials",
-    "Supports workshops, monthly challenges, and speaker events",
+    "Supports workshops and challenges",
   ],
   discordInvite: "https://discord.gg/XwDHkT3fRa",
   /** Shown as a required dropdown on Stripe Checkout. Values must be alphanumeric. */
