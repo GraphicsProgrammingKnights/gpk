@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
 import { MEMBERSHIP } from "@/lib/membership";
 
 export const metadata: Metadata = {
-  title: "You're in | Graphics Programming Knights",
+  title: "Membership | Graphics Programming Knights",
 };
 
 // Static page: Stripe redirects here after payment. Reading nothing from the
 // request keeps it prerendered so `next build` works with no env vars set.
 export default function JoinSuccessPage() {
+  if (!MEMBERSHIP.duesEnabled) redirect("/#membership");
+
   return (
     <main className="mx-auto flex min-h-[calc(100svh-4rem)] w-full max-w-7xl flex-col items-center justify-center px-6 py-12 text-text-primary sm:px-10">
       <div className="w-full max-w-2xl rounded-2xl border border-card-border bg-card-background p-8 text-center sm:p-12">

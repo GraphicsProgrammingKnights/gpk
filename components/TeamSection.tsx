@@ -161,7 +161,7 @@ function TeamGrid({ members }: { members: TeamMember[] }) {
       {members.map((member) => (
         <div
           key={member.name}
-          className="w-[calc(50%-1rem)] md:w-[calc(33.333%-1.334rem)] lg:w-[calc(25%-1.5rem)]"
+          className="w-full max-w-80 sm:w-[calc(50%-1rem)] md:w-[calc(33.333%-1.334rem)] lg:w-[calc(25%-1.5rem)]"
         >
           <TeamCard member={member} />
         </div>
@@ -192,7 +192,7 @@ function TeamCard({ member }: { member: TeamMember }) {
       </div>
 
       {/* name / title / member since */}
-      <div className="text-center">
+      <div className="w-full text-center wrap-anywhere">
         <p className="font-semibold text-text-primary">{member.name.trim()}</p>
         <p className="text-sm text-accent-light">{member.title}</p>
         <p className="text-xs text-text-secondary">

@@ -7,7 +7,7 @@
 # Stage 1: Dependencies
 # Install all dependencies needed for the build
 # -----------------------------------------------------------------------------
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 
 # Add libc6-compat for Alpine compatibility with some npm packages
 RUN apk add --no-cache libc6-compat
@@ -24,7 +24,7 @@ RUN npm ci
 # Stage 2: Builder
 # Build the Next.js application
 # -----------------------------------------------------------------------------
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -44,7 +44,7 @@ RUN npm run build
 # Stage 3: Runner
 # Minimal production image
 # -----------------------------------------------------------------------------
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 
 # Add libc6-compat for Alpine compatibility with native deps in the standalone bundle
 RUN apk add --no-cache libc6-compat
