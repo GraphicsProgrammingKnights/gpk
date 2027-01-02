@@ -143,7 +143,7 @@ export default function ImageCarousel({
             {visibleCards.map((card, offset) => (
               <div
                 key={offset}
-                className={`relative flex flex-col justify-end flex-1 rounded-xl border border-card-border overflow-hidden ${card.fallbackClass}`}
+                className={`relative flex max-sm:not-first:hidden flex-col justify-end flex-1 rounded-xl border border-card-border overflow-hidden ${card.fallbackClass}`}
               >
                 {/* Background image layer */}
                 {/* Next.js has an Image component which is faster than img, but it is very annoying about requiring a url for src=*/}

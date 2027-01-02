@@ -6,7 +6,7 @@ export default function HeroSection() {
     <section className="grid w-full min-w-0 flex-1 grid-cols-1 content-center items-center gap-8 py-10 text-text-primary sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:py-16">
       {/* Left Column: Heading, Subheading, Button, and Icons */}
       <div className="flex min-w-0 flex-col gap-6">
-        <h1 className="text-[clamp(2.4rem,5.4vw,5.4rem)] leading-[1.05] font-extrabold tracking-tight">
+        <h1 className="text-[clamp(2.4rem,1rem+4.25vw,7.5rem)] leading-[1.05] font-extrabold tracking-tight">
           Graphics Programming Knights
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-text-secondary sm:text-xl lg:text-2xl">
@@ -50,7 +50,7 @@ export default function HeroSection() {
       </div>
 
       {/* Keep the animated logo proportional to the available column width. */}
-      <div className="order-first mx-auto aspect-square w-full max-w-72 sm:max-w-96 lg:order-last lg:max-w-lg">
+      <div className="order-first mx-auto aspect-square w-full max-w-72 sm:max-w-96 lg:order-last lg:max-w-[50rem]">
         <AsciiHero />
       </div>
     </section>
