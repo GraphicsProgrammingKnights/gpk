@@ -4,7 +4,8 @@ import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import MembershipSection from "@/components/MembershipSection";
 import TeamSection from "@/components/TeamSection";
-import ChallengesSection from "@/components/ChallengesSection"
+import ChallengesSection from "@/components/ChallengesSection";
+import type { ReactNode } from "react";
 
 export const metadata = {
   alternates: siteUrl ? { canonical: siteUrl } : undefined,
@@ -13,47 +14,48 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      <main className="flex min-h-screen flex-col items-center justify-between pb-24 text-text-primary max-w-7xl w-full mx-auto">
+      <main className="flex min-h-screen flex-col items-center pb-8 text-text-primary">
         {/* START OF THE HOME SECTION */}
-        <section id="home" className="min-h-[calc(100svh-4rem)] w-full flex flex-col items-center px-6 sm:px-10 lg:px-16">
+        <section id="home" className="min-h-[min(76svh,56rem)] w-full max-w-[128rem] flex flex-col items-center px-6 sm:px-10 lg:px-16">
           <HeroSection />
         </section>
 
-        {/* START OF THE ABOUT SECTION */}
-        <section id="about" className="min-h-screen w-full flex flex-col items-center px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
-            About Us
-          </h2>
+        <HomeSection id="about" title="About Us">
           <AboutSection />
-        </section>
-
-        {/* START OF THE CHALLENGES SECTION */}
-        <section id="challenges" className="min-h-screen w-full flex flex-col items-center px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
-            Monthly Challenges
-          </h2>
+        </HomeSection>
+        <HomeSection id="challenges" title="Monthly Challenges">
           <ChallengesSection />
-        </section>
-
-        {/* START OF THE MEMBERSHIP SECTION */}
-        <section id="membership" className="min-h-screen w-full flex flex-col items-center px-6 sm:px-10 lg:px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
-            Membership
-          </h2>
+        </HomeSection>
+        <HomeSection id="membership" title="Membership">
           <MembershipSection />
-        </section>
-
-        {/* START OF THE TEAM SECTION */}
-        <section id="team" className="min-h-screen w-full flex flex-col items-center px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
-            Team
-          </h2>
+        </HomeSection>
+        <HomeSection id="team" title="Team">
           <TeamSection />
-        </section>
+        </HomeSection>
       </main>
       <footer className="w-full">
         <Footer />
       </footer>
     </>
+  );
+}
+
+function HomeSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`mx-auto flex w-full flex-col items-center px-6 py-10 sm:px-10 sm:py-12 lg:py-14 ${
+        id === "about" ? "max-w-[96rem] lg:px-16" : "max-w-7xl lg:px-24"
+      }`}
+    >
+      <h2
+        id={`${id}-heading`}
+        className="mb-6 text-center text-3xl font-bold tracking-tight sm:mb-9 sm:text-4xl"
+      >
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }

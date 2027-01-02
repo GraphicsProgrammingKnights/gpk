@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { MEMBERSHIP } from "@/lib/membership";
 import { FaDiscord, FaGithub, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import gpklogo from "@/public/gpk_logo_new.webp";
 
@@ -24,11 +25,11 @@ const linkGroups = [
 ];
 
 const socialLinks = [
-  { label: "Discord", href: "https://discord.gg/h9VRpcQDV", icon: FaDiscord },
+  { label: "Discord", href: MEMBERSHIP.discordInvite, icon: FaDiscord },
   { label: "Instagram", href: "https://www.instagram.com/gpknights_", icon: FaInstagram },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/graphics-programming-knights/", icon: FaLinkedin },
   { label: "YouTube", href: "https://www.youtube.com/@GraphicProgrammingKnights", icon: FaYoutube },
-  { label: "GitHub", href: "https://github.com/GraphicsProgrammingKnights/gpkweb", icon: FaGithub },
+  { label: "GitHub", href: "https://github.com/GraphicsProgrammingKnights/gpk", icon: FaGithub },
 ];
 
 const focusStyles = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light";
@@ -37,13 +38,13 @@ export default function Footer() {
   return (
     <div className="w-full border-t border-card-border">
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-8 py-8 md:grid-cols-[2fr_1fr_1fr] md:gap-x-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 md:py-5 md:grid-cols-[2fr_1fr_1fr] md:gap-x-12">
           <div className="col-span-2 flex items-center gap-4 md:col-span-1">
             <Image
               src={gpklogo}
               alt="GPK logo"
-              className="h-auto w-28 shrink-0 sm:w-36"
-              sizes="(min-width: 640px) 144px, 112px"
+              className="h-auto w-20 shrink-0 sm:w-24"
+              sizes="(min-width: 640px) 96px, 80px"
             />
             <div className="max-w-60">
               <p className="text-sm font-bold leading-snug text-text-primary sm:text-base">
@@ -56,10 +57,10 @@ export default function Footer() {
           </div>
           {linkGroups.map((group) => (
             <nav key={group.title} aria-label={`Footer ${group.title.toLowerCase()}`}>
-              <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-text-primary">
+              <h2 className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-primary">
                 {group.title}
               </h2>
-              <ul className="space-y-1">
+              <ul className="space-y-1 md:space-y-0">
                 {group.links.map(({ label, href }) => (
                   <li key={label}>
                     <a
@@ -76,7 +77,7 @@ export default function Footer() {
             </nav>
           ))}
         </div>
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-card-border py-3 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-1 pb-4 sm:flex-row">
           <p className="text-center text-xs text-text-secondary sm:text-left">
             © 2026 Graphics Programming Knights
           </p>
