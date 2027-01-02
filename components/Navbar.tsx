@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import logo from "@/public/gpk_logo_new.webp";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MEMBERSHIP } from "@/lib/membership";
@@ -48,12 +50,19 @@ export default function Navbar() {
   /* contains navbar w gpk tiny logo on left and blurs anything near navbar*/
   return (
     <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/10 backdrop-blur-sm">
-      <div className="flex flex-wrap items-center justify-between gap-y-3 px-6 py-4 md:flex-nowrap md:gap-x-6">
-        <div>
-          <a href={sectionHref("home")} className="font-bold text-text-primary">
-            GPK
-          </a>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-y-1 px-5 py-2 md:flex-nowrap md:gap-x-4 md:px-6 md:py-3">
+        <a
+          href={sectionHref("home")}
+          aria-label="GPK home"
+          className="relative h-10 w-14 overflow-hidden rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
+        >
+          <Image
+            src={logo}
+            alt=""
+            unoptimized
+            className="absolute left-1/2 top-1/2 w-20 max-w-none -translate-x-1/2 -translate-y-[55%]"
+          />
+        </a>
 
         {MEMBERSHIP.duesEnabled ? (
           <form method="POST" action="/api/checkout" className="shrink-0 md:order-last">
@@ -68,13 +77,13 @@ export default function Navbar() {
         )}
 
         {/* active section gets filled white box!!! On phones the links drop to their own row. */}
-        <div className="flex w-full items-center justify-between md:ml-auto md:w-auto md:justify-end md:gap-4 lg:gap-8">
+        <div className="flex w-full items-center justify-between md:ml-auto md:w-auto md:justify-end md:gap-2 lg:gap-4">
           {navLinks.map((section) => (
             <a
               key={section}
               href={sectionHref(section)}
               aria-current={onHomepage && activeSection === section ? "location" : undefined}
-              className={`capitalize rounded-md border px-1.5 py-1 text-xs sm:text-sm md:px-3 md:text-base ${
+              className={`inline-flex min-h-9 items-center capitalize rounded-md border px-1.5 text-xs sm:text-sm md:px-3 ${
                 onHomepage && activeSection === section
                   ? "border-text-primary bg-white text-black"
                   : "border-transparent text-text-primary"
