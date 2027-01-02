@@ -49,7 +49,7 @@ export default function Navbar() {
  
   /* contains navbar w gpk tiny logo on left and blurs anything near navbar*/
   return (
-    <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/10 backdrop-blur-sm">
+    <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/90 backdrop-blur-sm">
       <div className="flex flex-wrap items-center justify-between gap-y-1 px-5 py-2 md:flex-nowrap md:gap-x-4 md:px-6 md:py-3">
         <a
           href={sectionHref("home")}
