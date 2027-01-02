@@ -5,6 +5,7 @@ import { FaDiscord } from "react-icons/fa";
 import { MEMBERSHIP } from "@/lib/membership";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Membership | Graphics Programming Knights",
 };
 
