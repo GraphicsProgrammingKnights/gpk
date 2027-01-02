@@ -15,16 +15,16 @@ export default function Home() {
         </section>
 
         {/* START OF THE ABOUT SECTION */}
-        <section id="about" className="min-h-screen w-full max-w-7xl flex flex-col items-center px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
+        <section id="about" className="min-h-screen w-full max-w-7xl flex flex-col items-center px-6 sm:px-10 lg:px-24">
+          <h2 className="py-12 text-center text-3xl font-bold sm:py-16 sm:text-4xl">
             About Us
           </h2>
           <AboutSection />
         </section>
 
         {/* START OF THE CHALLENGES SECTION */}
-        <section id="challenges" className="min-h-screen w-full max-w-7xl flex flex-col items-center px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
+        <section id="challenges" className="min-h-screen w-full max-w-7xl flex flex-col items-center px-6 sm:px-10 lg:px-24">
+          <h2 className="py-12 text-center text-3xl font-bold sm:py-16 sm:text-4xl">
             Monthly Challenges
           </h2>
           <ChallengesSection />
@@ -32,15 +32,15 @@ export default function Home() {
 
         {/* START OF THE MEMBERSHIP SECTION */}
         <section id="membership" className="min-h-screen w-full max-w-7xl flex flex-col items-center px-6 sm:px-10 lg:px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
+          <h2 className="py-12 text-center text-3xl font-bold sm:py-16 sm:text-4xl">
             Membership
           </h2>
           <MembershipSection />
         </section>
 
         {/* START OF THE TEAM SECTION */}
-        <section id="team" className="min-h-screen w-full max-w-7xl flex flex-col items-center px-24">
-          <h2 className="text-4xl font-bold p-16 m-16 h-16 gap-16">
+        <section id="team" className="min-h-screen w-full max-w-7xl flex flex-col items-center px-6 sm:px-10 lg:px-24">
+          <h2 className="py-12 text-center text-3xl font-bold sm:py-16 sm:text-4xl">
             Team
           </h2>
           <TeamSection />

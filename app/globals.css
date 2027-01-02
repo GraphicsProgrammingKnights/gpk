@@ -14,7 +14,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem;
+  /* The navigation links occupy a second row below md. */
+  scroll-padding-top: 6.75rem;
+}
+
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 4.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
