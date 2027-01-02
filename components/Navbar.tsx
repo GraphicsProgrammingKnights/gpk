@@ -49,7 +49,7 @@ export default function Navbar() {
  
   /* contains navbar w gpk tiny logo on left and blurs anything near navbar*/
   return (
-    <nav aria-label="Primary" className="sticky top-0 z-50 bg-page-background/90 backdrop-blur-sm">
+    <nav aria-label="Primary" className="min-[20rem]:sticky top-0 z-50 bg-page-background/90 backdrop-blur-sm">
       <div className="flex flex-wrap items-center justify-between gap-y-1 px-5 py-2 md:flex-nowrap md:gap-x-4 md:px-6 md:py-3">
         <a
           href={sectionHref("home")}
@@ -77,7 +77,7 @@ export default function Navbar() {
         )}
 
         {/* active section gets filled white box!!! On phones the links drop to their own row. */}
-        <div className="flex w-full items-center justify-between md:ml-auto md:w-auto md:justify-end md:gap-2 lg:gap-4">
+        <div className="flex w-full flex-wrap items-center justify-between md:ml-auto md:w-auto md:justify-end md:gap-2 lg:gap-4">
           {navLinks.map((section) => (
             <a
               key={section}

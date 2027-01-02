@@ -5,7 +5,7 @@ function DuesNotice() {
   return (
     <div
       id="dues-notice"
-      className="relative col-start-1 row-start-1 mx-3 my-6 flex max-w-sm scroll-mt-[max(3rem,50svh-13rem)] flex-col items-center self-center justify-self-center rounded-2xl border border-card-border bg-card-background/95 px-5 py-6 text-center shadow-2xl sm:px-8"
+      className="relative col-start-1 row-start-1 mx-3 my-6 flex max-w-sm scroll-mt-[max(3rem,50svh-13rem)] flex-col items-center self-center justify-self-center rounded-2xl border border-card-border bg-card-background/95 px-5 max-[20rem]:px-2 py-6 text-center shadow-2xl sm:px-8"
     >
       <h3 className="text-2xl font-bold sm:text-3xl">Dues are paused</h3>
       <p className="mt-3 max-w-sm leading-relaxed text-text-secondary">
@@ -31,7 +31,7 @@ export default function MembershipSection() {
     <div className="grid w-full rounded-2xl border border-card-border bg-card-background text-text-primary">
       <div
         inert={paused}
-        className={`col-start-1 row-start-1 grid gap-8 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12 ${paused ? "pointer-events-none opacity-60 blur-[1.5px]" : ""}`}
+        className={`col-start-1 row-start-1 grid gap-8 p-8 max-[20rem]:px-3 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12 ${paused ? "pointer-events-none opacity-60 blur-[1.5px]" : ""}`}
       >
         {/* Left Column: term badge, price, and blurb */}
         <div className="flex flex-col gap-6">
