@@ -57,7 +57,6 @@ Open <http://localhost:3000>. No Stripe keys or environment file are needed for 
 - Jason Nguyen ([@jasonnugget](https://github.com/jasonnugget))
 - Nicole Bustos ([@nickycodezz](https://github.com/nickycodezz))
 - Alvaro Canseco-Martinez ([@a1vcm](https://github.com/a1vcm))
-- Abigail Loken ([@Abbby1007](https://github.com/Abbby1007))
 - Ethan Fu ([@yaboi332](https://github.com/yaboi332))
 
 ## License
