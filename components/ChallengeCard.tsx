@@ -5,7 +5,7 @@ export interface ChallengeCardProps {
   desc: string;
   tags: string[];
   deadline: Date;
-  link: string;
+  announcementUrl?: string;
 }
 
 const monthNames = [
@@ -13,7 +13,7 @@ const monthNames = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-export default function ChallengeCard({ name, desc, tags, deadline, link }: ChallengeCardProps) {
+export default function ChallengeCard({ name, desc, tags, deadline, announcementUrl }: ChallengeCardProps) {
   return (
     <div className="p-5 sm:p-8 lg:p-12 bg-card-background border border-card-border text-text-primary rounded-2xl hover:border-accent transition-all w-full">
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
@@ -46,14 +46,16 @@ export default function ChallengeCard({ name, desc, tags, deadline, link }: Chal
           </div>
         ))}
       </div>
-      <a
-        className="inline-block text-center px-5 sm:px-7 py-3 bg-accent hover:bg-accent-light text-text-primary rounded-full font-medium transition-all active:scale-[0.98] cursor-pointer"
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Link to Challenge
-      </a>
+      {announcementUrl?.trim() && (
+        <a
+          className="inline-block rounded-full bg-accent px-6 py-3 text-center font-medium transition-colors hover:bg-accent-light hover:text-page-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-light"
+          href={announcementUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View Discord announcement
+        </a>
+      )}
     </div>
   );
 }
