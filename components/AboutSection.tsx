@@ -37,7 +37,7 @@ const CAROUSEL_CARDS: CarouselCard[] = [
 
 export default function AboutSection() {
   return (
-    <section className="grid grid-cols-2 gap-8">
+    <section className="grid w-full grid-cols-1 gap-8 lg:grid-cols-2">
       <AboutContent />
       <AboutCarousel />
     </section>
@@ -66,7 +66,7 @@ function AboutContent() {
       </div>
 
       {/* Buttons Section */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <button className="px-4 py-3 bg-card-background border border-card-border text-primary rounded-xl hover:bg-accent-light hover:text-page-background hover:border-accent transition-all active:scale-[0.98] cursor-pointer">
           Workshops
         </button>
